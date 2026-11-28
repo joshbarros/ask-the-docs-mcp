@@ -13,3 +13,4 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv run --with ruff ruff check .
       - run: uv run python -c "from app.retriever import retriever; from app.chat import grounded_answer; assert retriever.search('hybrid search'); print('retrieval ok', len(retriever.chunks), 'chunks')"
+      - run: uv run python -c "from app.server import mcp; print('mcp server ok:', mcp.name)"
